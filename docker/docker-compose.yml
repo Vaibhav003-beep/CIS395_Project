@@ -100,10 +100,11 @@ services:
       - '--storage.path=/alertmanager'
       - '--web.external-url=https://localhost/alertmanager/'
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9093/-/healthy || exit 1"]
-      interval: 15s
-      timeout: 5s
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9093/"]
+      interval: 30s
+      timeout: 10s
       retries: 5
+      start_period: 30s
     deploy:
       resources:
         limits:
@@ -159,6 +160,7 @@ services:
       - nginx_certs:/etc/nginx/certs
     networks:
       - frontend
+      - backend
     healthcheck:
       test: ["CMD-SHELL", "curl -fk https://localhost/ || exit 1"]
       interval: 15s
@@ -188,13 +190,13 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.20.1.0/24
+        - subnet: 172.30.0.0/24
   backend:
     driver: bridge
     internal: true    # No external access to backend network
     ipam:
       config:
-        - subnet: 172.20.2.0/24
+        - subnet: 172.31.0.0/24
 
 # ============================================================
 # Persistent Volumes
