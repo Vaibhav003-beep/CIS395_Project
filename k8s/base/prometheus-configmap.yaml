@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: monitoring
+  labels:
+    app: prometheus
+    tier: backend
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+      external_labels:
+        monitor: 'prometheus'
+
+    alerting:
+      alertmanagers:
+        - static_configs:
+            - targets:
+                - alertmanager:9093
+
+    rule_files:
+      - /etc/prometheus/alert_rules.yml
+
+    scrape_configs:
+      - job_name: 'prometheus'
+        static_configs:
+          - targets: ['localhost:9090']
+
+      - job_name: 'node-exporter'
+        static_configs:
+          - targets: ['node-exporter:9100']
+
+      - job_name: 'grafana'
+        static_configs:
+          - targets: ['grafana:3000']
+
+      - job_name: 'alertmanager'
+        static_configs:
+          - targets: ['alertmanager:9093']
+
+  alert_rules.yml: |
+    groups:
+      - name: monitoring
+        interval: 15s
+        rules:
+          - alert: InstanceDown
+            expr: up{job!="prometheus"} == 0
+            for: 1m
+            annotations:
+              summary: "Instance {{ $labels.instance }} is down"
+              description: "Instance {{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minute"
+
+          - alert: HighCpuUsage
+            expr: node_cpu_seconds_total > 0.8
+            for: 5m
+            annotations:
+              summary: "High CPU usage on {{ $labels.instance }}"
+              description: "CPU usage is above 80% on {{ $labels.instance }}"
+
+          - alert: HighMemoryUsage
+            expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.2
+            for: 5m
+            annotations:
+              summary: "High memory usage on {{ $labels.instance }}"
+              description: "Available memory is below 20% on {{ $labels.instance }}"
+
+          - alert: DiskSpaceRunningLow
+            expr: node_filesystem_avail_bytes / node_filesystem_size_bytes < 0.15
+            for: 5m
+            annotations:
+              summary: "Disk space running low on {{ $labels.instance }}"
+              description: "Available disk space is below 15% on {{ $labels.instance }} for {{ $labels.device }}"

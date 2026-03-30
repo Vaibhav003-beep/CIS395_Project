@@ -1,0 +1,17 @@
+# Environment files with secrets
+.env
+docker/.env
+
+# Backup data
+backups/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

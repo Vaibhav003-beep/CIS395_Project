@@ -1,0 +1,57 @@
+# ============================================================
+# Prometheus Alert Rules
+# ============================================================
+groups:
+  - name: node_alerts
+    rules:
+      # Alert when a target is unreachable for 2 minutes
+      - alert: InstanceDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} is down"
+          description: "{{ $labels.job }} on {{ $labels.instance }} has been unreachable for more than 2 minutes."
+
+      # Alert when CPU usage exceeds 85% for 5 minutes
+      - alert: HighCpuUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is above 85% on {{ $labels.instance }} for more than 5 minutes. Current value: {{ $value }}%."
+
+      # Alert when memory usage exceeds 90%
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is above 90% on {{ $labels.instance }}. Current value: {{ $value }}%."
+
+      # Alert when disk usage exceeds 80%
+      - alert: DiskSpaceRunningLow
+        expr: (1 - (node_filesystem_avail_bytes{fstype!="tmpfs"} / node_filesystem_size_bytes{fstype!="tmpfs"})) * 100 > 80
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low disk space on {{ $labels.instance }}"
+          description: "Disk usage exceeds 80% on {{ $labels.instance }} ({{ $labels.mountpoint }}). Current value: {{ $value }}%."
+
+  - name: service_alerts
+    rules:
+      # Alert when Prometheus has too many restarts
+      - alert: PrometheusRestarted
+        expr: changes(process_start_time_seconds{job="prometheus"}[1h]) > 2
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus has restarted multiple times"
+          description: "Prometheus has restarted more than 2 times in the last hour."
