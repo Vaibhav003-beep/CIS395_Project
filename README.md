@@ -1,8 +1,8 @@
 # Monitoring Stack: Prometheus + Grafana + Alertmanager + Node Exporter
 
+**Student Name:** Vaibhav Datta
 **Course:** CIS 395 — Virtualization and Cloud Infrastructure
 **Scenario:** 3.1.3 Monitoring Stack
-**Student:** Vaibhav Datta
 
 ---
 
