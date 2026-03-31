@@ -16,7 +16,7 @@ The monitoring stack maintains four critical data assets that must be protected:
 
 **Business Impact of Loss:** Complete loss of historical data. Trends, capacity planning, and root cause analysis become impossible. SLAs cannot be calculated retroactively.
 
-**Backup Criticality:** CRITICAL—this is the core value of the monitoring system
+**Backup Criticality:** CRITICAL-this is the core value of the monitoring system
 
 #### Grafana Data (grafana_data volume)
 **Content:** Dashboard definitions (JSON), user accounts, organization settings, SQLite database, plugins
@@ -28,7 +28,7 @@ The monitoring stack maintains four critical data assets that must be protected:
 
 **Business Impact of Loss:** All dashboards must be recreated manually. User accounts and preferences reset. Plugin configurations lost. Operational visibility becomes unavailable during recreation (1-3 days of work).
 
-**Backup Criticality:** CRITICAL—recreating dashboards is time-consuming and error-prone
+**Backup Criticality:** CRITICAL-recreating dashboards is time-consuming and error-prone
 
 #### Alertmanager State (alertmanager_data volume)
 **Content:** Active silences (user-created notification suppressions), alert group history, notification logs
@@ -37,7 +37,7 @@ The monitoring stack maintains four critical data assets that must be protected:
 
 **Business Impact of Loss:** User-created silences reset, alerting rules re-trigger for known issues. Example: if you silenced a disk warning during maintenance and the container restarts, the warning re-fires and creates noise.
 
-**Backup Criticality:** IMPORTANT—affects alert fatigue and operational readiness
+**Backup Criticality:** IMPORTANT-affects alert fatigue and operational readiness
 
 #### Nginx TLS Certificates (nginx_certs volume)
 **Content:** Self-signed or Let's Encrypt certificate + private key
@@ -46,7 +46,7 @@ The monitoring stack maintains four critical data assets that must be protected:
 
 **Business Impact of Loss:** External users cannot securely access the monitoring stack. HTTPS fails with certificate error. If using self-signed cert, must regenerate (1 hour). If using Let's Encrypt, depends on renewal schedule.
 
-**Backup Criticality:** CRITICAL—loss of private key cannot be recovered without regeneration
+**Backup Criticality:** CRITICAL-loss of private key cannot be recovered without regeneration
 
 ### Why Backup All Four Volumes?
 

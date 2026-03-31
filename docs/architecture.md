@@ -17,7 +17,7 @@ The Prometheus + Grafana + Alertmanager + Node Exporter stack was selected for t
 
 This separation of concerns demonstrates modern distributed systems design principles.
 
-**Infrastructure-Focused Rather Than Application-Focused:** Unlike application monitoring (APM) tools, this stack focuses on infrastructure health—CPU, memory, disk, network, service availability. This aligns perfectly with the course's emphasis on infrastructure as code and DevOps practices.
+**Infrastructure-Focused Rather Than Application-Focused:** Unlike application monitoring (APM) tools, this stack focuses on infrastructure health-CPU, memory, disk, network, service availability. This aligns perfectly with the course's emphasis on infrastructure as code and DevOps practices.
 
 **Aligns with Course Objectives:** The architecture exercises multiple Session concepts: containerization, networking, storage, secrets management, and deployment patterns. It demonstrates real-world infrastructure monitoring challenges and solutions.
 
@@ -93,7 +93,7 @@ Node Exporter is a lightweight daemon that runs on each monitored host and expos
 - Collects: CPU usage, memory, disk I/O, network interfaces, load average, file descriptors
 - Runs as DaemonSet in Kubernetes (one per node) or as separate container per host
 - Minimal overhead (~10-20 MB memory)
-- No configuration required—exposes metrics with sensible defaults
+- No configuration required-exposes metrics with sensible defaults
 
 **Network:** Deployed in backend network; Prometheus scrapes internally
 
@@ -195,7 +195,7 @@ The stack uses two Docker networks to implement security boundaries and control 
 - Nginx (exposed externally)
 - Grafana (user dashboard access)
 
-**External Access:** Yes—Nginx listens on 0.0.0.0:80 and 0.0.0.0:443
+**External Access:** Yes-Nginx listens on 0.0.0.0:80 and 0.0.0.0:443
 
 #### Backend Network: `monitoring_backend` (172.20.2.0/24, internal)
 **Purpose:** Internal metrics collection and processing
@@ -206,7 +206,7 @@ The stack uses two Docker networks to implement security boundaries and control 
 - Node Exporter (metrics source)
 - Grafana (bridges both networks)
 
-**External Access:** No—only reachable from frontend services or other backend services
+**External Access:** No-only reachable from frontend services or other backend services
 
 ### Network Topology
 
@@ -281,7 +281,7 @@ External Internet (0.0.0.0)
 **Principle: Defense in Depth**
 
 - **External Boundary:** Only Nginx ports (80, 443) are accessible from the internet. All other ports are behind Docker's internal networking.
-- **Backend Isolation:** The backend network is completely internal—no external routing to Prometheus, Alertmanager, or Node Exporter.
+- **Backend Isolation:** The backend network is completely internal-no external routing to Prometheus, Alertmanager, or Node Exporter.
 - **Grafana Bridge:** Grafana is intentionally connected to both networks, acting as a controlled gateway. Users cannot bypass Grafana to access backend metrics directly.
 - **TLS Encryption:** All external communication (Nginx → external users) is encrypted. Internal communication (Nginx → Grafana → Prometheus) uses unencrypted HTTP, acceptable because traffic is confined to Docker bridge networks on a single host.
 
@@ -308,7 +308,7 @@ The stack uses four Docker named volumes to persist critical data across contain
 - Compression: Prometheus automatically compacts old blocks
 - Read/Write: Read-write by Prometheus process
 
-**Persistence Requirement:** CRITICAL—contains the entire metrics history. Loss results in complete data loss.
+**Persistence Requirement:** CRITICAL-contains the entire metrics history. Loss results in complete data loss.
 
 **Config Mount:** `prometheus.yml` mounted read-only from `./config/prometheus.yml` to `/etc/prometheus/prometheus.yml`
 
@@ -322,7 +322,7 @@ The stack uses four Docker named volumes to persist critical data across contain
 - Contains: SQLite database (users, org settings), dashboard JSON, plugin data
 - Read/Write: Read-write by Grafana process
 
-**Persistence Requirement:** Important—contains all dashboard definitions and user configurations. Loss requires recreating dashboards and users.
+**Persistence Requirement:** Important-contains all dashboard definitions and user configurations. Loss requires recreating dashboards and users.
 
 **Config Mount:** Provisioning configs mounted read-only from `./config/grafana/provisioning/` to `/etc/grafana/provisioning/` for automatic dashboard/datasource creation
 
@@ -336,7 +336,7 @@ The stack uses four Docker named volumes to persist critical data across contain
 - Contains: Active silences (user-created notification suppressions), alert group state for deduplication
 - Read/Write: Read-write by Alertmanager process
 
-**Persistence Requirement:** Important—preserves user-created silences across restarts. Loss means alerts re-fire and silences reset.
+**Persistence Requirement:** Important-preserves user-created silences across restarts. Loss means alerts re-fire and silences reset.
 
 **Config Mount:** `alertmanager.yml` mounted read-only from `./config/alertmanager.yml` to `/etc/alertmanager/alertmanager.yml`
 
@@ -351,7 +351,7 @@ The stack uses four Docker named volumes to persist critical data across contain
 - Read/Write: Read-only by Nginx process; written manually by administrator during setup
 - Permissions: 0600 on key file (readable only by Nginx user)
 
-**Persistence Requirement:** CRITICAL—loss of private key cannot be recovered; certificate must be regenerated.
+**Persistence Requirement:** CRITICAL-loss of private key cannot be recovered; certificate must be regenerated.
 
 **Management:**
 - Self-signed certificate generated during setup: `openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt -days 365 -nodes`
@@ -535,7 +535,7 @@ Prometheus benefits significantly from increased resources:
 
 **Node Exporter Scaling Up:**
 - Minimal resources: runs in <20 MB memory
-- No scaling needed—lightweight by design
+- No scaling needed-lightweight by design
 
 ### Bottlenecks and Limitations
 
@@ -605,7 +605,7 @@ This project is designed as a progressive learning path, with clear milestones a
 - **Backup Automation:** Daily backup via cron, 7-day retention policy
 - **Backup Testing:** Monthly restore drills to verify backup integrity
 - **Logging Integration:** Service logs collected to centralized location (ELK stack or Loki)
-- **Monitoring Dashboards:** Monitor the monitor—Prometheus metrics on Grafana
+- **Monitoring Dashboards:** Monitor the monitor-Prometheus metrics on Grafana
 - **Security Hardening:** Security headers in Nginx, network policy rules, secret management
 - **Runbooks:** Operational documentation for common procedures (add exporter, increase retention, rotate certificates)
 
@@ -662,4 +662,4 @@ kubectl apply -f k8s/
 
 This monitoring stack demonstrates fundamental DevOps principles: separation of concerns, defense in depth, infrastructure as code, and operational observability. Starting with a simple Docker Compose deployment (Level 1), it scales to production-grade operations (Level 2) with backup/recovery procedures, and ultimately to cloud-native Kubernetes deployment (Level 3) with auto-scaling and high availability.
 
-The architecture balances simplicity with sophistication—beginners can understand the individual services and networking concepts, while advanced students can explore security, scalability, and cloud-native operations.
+The architecture balances simplicity with sophistication-beginners can understand the individual services and networking concepts, while advanced students can explore security, scalability, and cloud-native operations.
