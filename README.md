@@ -1,7 +1,7 @@
 # Monitoring Stack: Prometheus + Grafana + Alertmanager + Node Exporter
 
-**Student Name:** Vaibhav Datta
-**Course:** CIS 395 — Virtualization and Cloud Infrastructure
+**Name:** Vaibhav Datta
+**Course:** CIS 395 - Virtualization and Cloud Infrastructure
 **Scenario:** 3.1.3 Monitoring Stack
 
 ---
@@ -10,7 +10,7 @@
 
 This project deploys a production-grade monitoring stack consisting of Prometheus, Grafana, Alertmanager, and Node Exporter across three deployment levels: Docker Compose (Level 1), production hardening with Nginx and TLS (Level 2), and Kubernetes orchestration (Level 3).
 
-The stack provides comprehensive infrastructure observability — collecting system metrics, visualizing them through dashboards, and routing alerts based on configurable thresholds.
+The stack provides comprehensive infrastructure observability collecting system metrics, visualizing them through dashboards, and routing alerts based on configurable thresholds.
 
 ---
 
@@ -20,18 +20,18 @@ The stack implements a **multi-tier architecture** with clear separation of conc
 
 ```
 Frontend Tier (Client-Facing):
-  - Nginx      — Reverse proxy with TLS termination and path-based routing
-  - Grafana    — Dashboard and visualization interface
+  - Nginx - Reverse proxy with TLS termination and path-based routing
+  - Grafana - Dashboard and visualization interface
 
 Backend Tier (Data Processing):
-  - Prometheus      — Metrics database and scrape engine
-  - Alertmanager    — Alert routing and notification management
-  - Node Exporter   — Host-level system metrics provider
+  - Prometheus - Metrics database and scrape engine
+  - Alertmanager - Alert routing and notification management
+  - Node Exporter - Host-level system metrics provider
 ```
 
 **Network Segmentation:**
-- `frontend` network — Nginx and Grafana; externally accessible
-- `backend` network — Prometheus, Alertmanager, Node Exporter; internal only (no external access)
+- `frontend` network - Nginx and Grafana; externally accessible
+- `backend` network - Prometheus, Alertmanager, Node Exporter; internal only (no external access)
 
 For diagrams, see `docs/architecture_diagram.png` and `docs/network_topology.png`.
 
@@ -104,15 +104,6 @@ curl -k https://localhost/prometheus/-/healthy
 curl -k https://localhost/alertmanager/
 ```
 
-### Verify Security Headers
-
-```bash
-curl -k -I https://localhost/grafana/
-# Expected: X-Frame-Options: DENY
-#           X-Content-Type-Options: nosniff
-#           Strict-Transport-Security: max-age=31536000
-```
-
 ### Backup
 
 ```bash
@@ -170,7 +161,7 @@ Get node IP: `minikube ip` or `kubectl get nodes -o wide`
 
 ## Implemented Features
 
-### Level 1 — Docker Compose Foundation
+### Level 1 - Docker Compose Foundation
 - Multi-container Docker Compose deployment
 - Multi-tier networking (frontend + backend networks)
 - Backend network marked `internal` (no external access)
@@ -181,7 +172,7 @@ Get node IP: `minikube ip` or `kubectl get nodes -o wide`
 - Initialization script (`scripts/init.sh`)
 - Service discovery via Docker DNS
 
-### Level 2 — Production Hardening
+### Level 2 - Production Hardening
 - Nginx reverse proxy with TLS termination
 - Self-signed certificate (365-day validity)
 - Path-based routing for all three services
@@ -191,7 +182,7 @@ Get node IP: `minikube ip` or `kubectl get nodes -o wide`
 - Automated backup script with retention policy (last 7 backups)
 - Documented recovery procedures
 
-### Level 3 — Kubernetes Orchestration
+### Level 3 - Kubernetes Orchestration
 - Deployments for Prometheus, Grafana, Alertmanager
 - DaemonSet for Node Exporter (runs on every node)
 - ClusterIP Services for internal pod communication
